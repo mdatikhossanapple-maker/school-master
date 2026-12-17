@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0d">
+<title>Student Merit List | Luxury Edition</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#09090b;--panel:#131316;--panel2:#1b1a18;--gold:#d6b45d;--gold2:#f2d98c;--muted:#aaa39a;--line:#38332a;--white:#f5f1e8;--green:#2ca77b;--red:#e07070}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#282114 0,#0b0b0d 45%,#080809 100%);color:var(--white);font-family:'Noto Serif Bengali',serif;min-height:100vh}
+.wrap{max-width:1150px;margin:auto;padding:22px 16px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}.crest{width:48px;height:48px;border:1px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold2);font:800 23px Inter;background:linear-gradient(145deg,#2b2416,#111)}
+.brand h1{font-size:17px;margin:0;color:var(--gold2);letter-spacing:.4px}.brand small{display:block;color:var(--muted);font:11px Inter;margin-top:4px;letter-spacing:1.5px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}button,.btn{border:1px solid var(--gold);background:linear-gradient(135deg,#d8b65e,#9c7830);color:#17130a;padding:10px 14px;border-radius:10px;font:700 13px 'Noto Serif Bengali',serif;cursor:pointer}button.secondary{background:#171614;color:var(--gold2);border-color:#61502d}button.danger{background:#291919;color:#f0aaaa;border-color:#6a3939}
+.hero{border:1px solid #6e592c;border-radius:20px;padding:26px;background:linear-gradient(115deg,rgba(214,180,93,.14),rgba(20,19,18,.96) 55%),#151411;box-shadow:0 18px 60px #0008;position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;right:25px;top:8px;font-size:105px;color:#d6b45d13}
+.eyebrow{font:700 11px Inter;letter-spacing:2px;color:var(--gold);text-transform:uppercase}.hero h2{font-size:clamp(25px,5vw,40px);margin:8px 0;color:var(--gold2);line-height:1.35}.hero p{margin:0;color:#c9c0b2;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 22px}.stat{background:linear-gradient(145deg,#1a1916,#111113);border:1px solid var(--line);border-radius:15px;padding:17px}.stat .label{color:var(--muted);font-size:12px}.stat strong{display:block;font:800 27px Inter;color:var(--gold2);margin-top:8px}.stat small{color:#8d867b;font-size:11px}
+.panel{background:rgba(19,19,22,.96);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px;box-shadow:0 12px 35px #0005}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.panelhead h3{margin:0;color:var(--gold2);font-size:18px}.tools{display:flex;gap:8px;flex-wrap:wrap}
+input,select{background:#0d0d0f;border:1px solid #4c4435;border-radius:10px;padding:11px 12px;color:var(--white);font:14px 'Noto Serif Bengali',serif;outline:none;min-width:0}input:focus,select:focus{border-color:var(--gold)}
+.search{width:min(100%,280px)}.tablewrap{overflow-x:auto;border:1px solid #3a352c;border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:650px}th{background:#292315;color:var(--gold2);font-size:13px;font-weight:700;text-align:left;padding:14px 12px;white-space:nowrap}td{padding:12px;border-top:1px solid #302d27;color:#e8e1d5;font-size:14px}tbody tr:nth-child(even){background:#ffffff06}tbody tr:hover{background:#d6b45d12}.num{text-align:center;font-family:Inter,sans-serif;font-weight:700}.rank{color:var(--gold2);font-weight:700}.score{color:var(--gold2);font-weight:800}.missing{color:#887f72;font-size:12px}.tag{display:inline-block;border:1px solid #6b572c;color:var(--gold2);border-radius:20px;padding:3px 9px;font-size:11px}
+.note{color:#aaa094;font-size:12px;line-height:1.8;margin-top:12px}.footer{text-align:center;color:#777064;font:11px Inter;margin-top:24px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.dialog{width:min(100%,430px);background:#171614;border:1px solid var(--gold);border-radius:18px;padding:20px;box-shadow:0 20px 80px #000}.dialog h3{color:var(--gold2);margin:0 0 16px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;color:#c9bfae}.field input{width:100%}.dialogactions{display:flex;gap:8px;margin-top:18px}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.hero{padding:21px}.panel{padding:13px}.brand h1{font-size:15px}.actions button{padding:9px 10px;font-size:12px}}
+@media print{body{background:white;color:#111}.wrap{max-width:none;padding:0}.top .actions,.tools,.editcol,.footer{display:none!important}.hero,.stat,.panel{background:white;color:#111;border:1px solid #bbb;box-shadow:none}.hero h2,.panelhead h3,.stat strong,th,.score,.rank{color:#111}th{background:#eee}td{color:#111}table{min-width:0}.note{color:#333}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="crest">✦</div><div><h1>শিক্ষার্থী মেধাতালিকা</h1><small>STUDENT MERIT MANAGEMENT</small></div></div>
+ <div class="actions"><button class="secondary" onclick="window.print()">⎙ প্রিন্ট / PDF</button><button class="secondary" onclick="downloadCSV()">⬇ Excel/CSV</button><button onclick="openAdd()">＋ শিক্ষার্থী যোগ</button></div>
+</header>
+<section class="hero">
+ <div class="eyebrow">LUXURY BLACK & GOLD EDITION</div>
+ <h2>শিক্ষার্থীদের মেধাতালিকা</h2>
+ <p>শ্রেণি: পঞ্চম <span style="color:var(--gold)"> • </span> মাস: ডিসেম্বর <span style="color:var(--gold)"> • </span> মোট শিক্ষার্থী: <b id="heroCount">২৩</b> জন</p>
+</section>
+<section class="stats">
+ <div class="stat"><div class="label">মোট শিক্ষার্থী</div><strong id="total">২৩</strong><small>শ্রেণির মোট তালিকাভুক্ত</small></div>
+ <div class="stat"><div class="label">সর্বোচ্চ নম্বর</div><strong id="highest">৬৬৮</strong><small>প্রাপ্ত নম্বরের মধ্যে</small></div>
+ <div class="stat"><div class="label">সর্বনিম্ন নম্বর</div><strong id="lowest">৩৬৪</strong><small>প্রাপ্ত নম্বরের মধ্যে</small></div>
+ <div class="stat"><div class="label">গড় নম্বর</div><strong id="average">—</strong><small>যেসব নম্বর জানা আছে</small></div>
+</section>
+<section class="panel">
+ <div class="panelhead"><h3>✦ মেধাক্রম অনুযায়ী তালিকা</h3><div class="tools"><input id="search" class="search" placeholder="নাম বা ক্রমিক দিয়ে খুঁজুন…" oninput="render()"><select id="sort" onchange="render()"><option value="rank">মেধাক্রম অনুযায়ী</option><option value="roll">মূল ক্রমিক অনুযায়ী</option><option value="name">নাম অনুযায়ী</option></select></div></div>
+ <div class="tablewrap"><table><thead><tr><th class="num">মেধাক্রম</th><th class="num">মূল ক্রমিক</th><th>শিক্ষার্থীর নাম</th><th class="num">প্রাপ্ত নম্বর</th><th class="editcol">অবস্থা / কাজ</th></tr></thead><tbody id="rows"></tbody></table></div>
+ <p class="note">নোট: তোমার দেওয়া ছবির মেধাতালিকা ও নম্বরের টেবিল মিলিয়ে ২৩ জনের নাম ও নম্বর যুক্ত করা হয়েছে। “সম্পাদনা” থেকে নাম বা নম্বর সংশোধন করতে পারবে। পরিবর্তন এই ডিভাইসের ব্রাউজারে স্বয়ংক্রিয়ভাবে সংরক্ষিত হবে।</p>
+</section>
+<div class="footer">LUXURY EDITION · STUDENT MERIT LIST</div>
+</div>
+<div class="modal" id="modal"><div class="dialog"><h3 id="modalTitle">শিক্ষার্থী সম্পাদনা</h3><div class="field"><label>শিক্ষার্থীর নাম</label><input id="editName"></div><div class="field"><label>প্রাপ্ত নম্বর</label><input id="editScore" type="number" min="0" max="1000" placeholder="নম্বর লিখুন"></div><div class="dialogactions"><button onclick="saveStudent()">সংরক্ষণ</button><button class="secondary" onclick="closeModal()">বাতিল</button><button class="danger" id="deleteBtn" onclick="deleteStudent()" style="margin-left:auto">মুছুন</button></div></div></div>
+<script>
+const initial=[
+["মোঃ মোমিন",668],["মুরাদ সরকার বাপ্পি",626],["মোছাঃ হাসনাবা",624],["মোঃ রায়হান",588],["মোছাঃ হাবিবা",568],["মোমিনুর",553],["মোঃ সজল বাবু",514],["মোছাঃ জামাতুন নেসা",571],["সুমাইয়া আক্তার",552],["মোঃ নয়ন মুনা",554],["সাইফুল্লাহ",511],["মোছাঃ লামিয়া",364],["মরিয়ম খাতুন",470],["রহিমা খাতুন",490],["আরাফিন আক্তার",403],["মোঃ আব্দুল আজিজ",472],["শাহিন আলম",463],["আনিসা খাতুন",429],["সাগর",480],["মোঃ আয়ান আল হাবিব",476],["রিয়তা রহমান",407],["আল সাবা",442],["মোছাঃ ইয়াসমিন",468]
+];
+let students=JSON.parse(localStorage.getItem('meritStudentsLuxuryV2')||'null')||initial.map((x,i)=>({roll:i+1,name:x[0],score:x[1]}));
+let editing=null;
+const bn=n=>n===null||n===undefined?'—':String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+function save(){localStorage.setItem('meritStudentsLuxuryV2',JSON.stringify(students));}
+function sorted(){let q=document.getElementById('search').value.trim().toLowerCase();let mode=document.getElementById('sort').value;let a=students.filter(s=>(s.name+' '+s.roll).toLowerCase().includes(q));if(mode==='roll')a.sort((x,y)=>x.roll-y.roll);else if(mode==='name')a.sort((x,y)=>x.name.localeCompare(y.name,'bn'));else a.sort((x,y)=>(y.score??-1)-(x.score??-1)||x.roll-y.roll);return a;}
+function render(){let known=students.filter(s=>s.score!==null&&s.score!==''&&Number.isFinite(Number(s.score)));let scores=known.map(s=>Number(s.score));document.getElementById('total').textContent=bn(students.length);document.getElementById('heroCount').textContent=bn(students.length);document.getElementById('highest').textContent=bn(scores.length?Math.max(...scores):null);document.getElementById('lowest').textContent=bn(scores.length?Math.min(...scores):null);document.getElementById('average').textContent=bn(scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length):null);
+let ranked=[...students].sort((a,b)=>(b.score??-1)-(a.score??-1)||a.roll-b.roll);let rankMap=new Map();let last=null,rank=0;ranked.forEach((s,i)=>{if(s.score===null||s.score===''){rankMap.set(s.roll,'—');return;}if(s.score!==last)rank=i+1;rankMap.set(s.roll,rank);last=s.score;});
+document.getElementById('rows').innerHTML=sorted().map(s=>{let r=rankMap.get(s.roll);let medal=r===1?'🥇 ':r===2?'🥈 ':r===3?'🥉 ':'';return `<tr><td class="num rank">${medal}${bn(r)}</td><td class="num">${bn(s.roll)}</td><td>${escapeHTML(s.name)}</td><td class="num score">${s.score===null||s.score===''?'<span class="missing">নম্বর যোগ করা হয়নি</span>':bn(s.score)}</td><td class="editcol"><button class="secondary" onclick="openEdit(${s.roll})">সম্পাদনা</button></td></tr>`}).join('');}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function openEdit(roll){editing=roll;let s=students.find(x=>x.roll===roll);document.getElementById('modalTitle').textContent='শিক্ষার্থী সম্পাদনা';document.getElementById('editName').value=s.name;document.getElementById('editScore').value=s.score??'';document.getElementById('deleteBtn').style.display='';document.getElementById('modal').classList.add('show');}
+function openAdd(){editing='new';document.getElementById('modalTitle').textContent='নতুন শিক্ষার্থী যোগ';document.getElementById('editName').value='';document.getElementById('editScore').value='';document.getElementById('deleteBtn').style.display='none';document.getElementById('modal').classList.add('show');}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+function saveStudent(){let name=document.getElementById('editName').value.trim(),v=document.getElementById('editScore').value.trim();if(!name){alert('শিক্ষার্থীর নাম লিখুন');return;}let score=v===''?null:Number(v);if(score!==null&&(!Number.isFinite(score)||score<0)){alert('সঠিক নম্বর লিখুন');return;}if(editing==='new'){students.push({roll:Math.max(0,...students.map(s=>s.roll))+1,name,score});}else{let s=students.find(x=>x.roll===editing);s.name=name;s.score=score;}save();closeModal();render();}
+function deleteStudent(){if(!confirm('এই শিক্ষার্থীকে তালিকা থেকে মুছে ফেলবেন?'))return;students=students.filter(s=>s.roll!==editing);save();closeModal();render();}
+function downloadCSV(){let lines=[['মূল ক্রমিক','শিক্ষার্থীর নাম','প্রাপ্ত নম্বর'],...students.sort((a,b)=>a.roll-b.roll).map(s=>[s.roll,s.name,s.score??''])];let csv='\uFEFF'+lines.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='student-merit-list.csv';a.click();URL.revokeObjectURL(a.href);}
+render();
+</script>
+</body></html>
